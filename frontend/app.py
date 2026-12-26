@@ -1,10 +1,18 @@
 """Streamlit interface for the AI student assistant."""
 
+import sys
 from collections.abc import Mapping, Sequence
+from pathlib import Path
 
 import streamlit as st
 from openai import OpenAIError
 from streamlit.errors import StreamlitSecretNotFoundError
+
+REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if not sys.path or sys.path[0] != REPOSITORY_ROOT:
+    if REPOSITORY_ROOT in sys.path:
+        sys.path.remove(REPOSITORY_ROOT)
+    sys.path.insert(0, REPOSITORY_ROOT)
 
 from agents.student_assistant_agent import StudentAssistantAgent
 from tools.ai_client import generate_response
